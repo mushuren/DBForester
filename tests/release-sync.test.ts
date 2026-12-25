@@ -10,7 +10,7 @@ import { manifests, releaseVersion, setVersion } from "../scripts/release/versio
 import { desktopArchives } from "./helpers/desktop-archives.js";
 import { fixture, workflow } from "./helpers/release.js";
 
-test("RC1, RC2, stable and patch keep separate reviewed merges, releases and sync PRs", async t => {
+test("RC1, RC2, stable and patch use manual preparation PRs and automatic sync PRs", async t => {
   const env = fixture(t);
   const { repo, write, commit, mergePreparation, pulls } = env;
   const published = new Set<string>();
@@ -24,6 +24,7 @@ test("RC1, RC2, stable and patch keep separate reviewed merges, releases and syn
   for (const version of ["0.1.0-rc.1", "0.1.0-rc.2", "0.1.0", "0.1.1"]) {
     const release = releaseVersion(version);
     await prepare(repo, api, version, main);
+    assert.equal(pulls.length, published.size);
     assert.equal(repo.remote("refs/heads/" + release.branch), base);
     const sha = mergePreparation(version);
     const { source } = releaseCommit(repo, "refs/heads/" + release.branch, sha, base);
@@ -66,6 +67,9 @@ test("RC1, RC2, stable and patch keep separate reviewed merges, releases and syn
     }
     const link = await syncHistory(repo, api, release, sha);
     if (version === "0.1.0-rc.1") assert.equal(await syncHistory(repo, api, release, sha), link);
+    assert.equal(pulls.length, published.size);
+    assert.equal(pulls.at(-1)?.head, release.sync);
+    assert.equal(pulls.at(-1)?.base, "main");
     const sync = repo.remote("refs/heads/" + release.sync)!;
     assert.equal(repo.sha(sync + "^1"), main);
     assert.equal(repo.sha(sync + "^2"), sha);
@@ -85,8 +89,6 @@ test("RC1, RC2, stable and patch keep separate reviewed merges, releases and syn
     }
     t.diagnostic(release.tag + " verified with seven downloads and a tagged merge into main");
   }
-  assert.equal(pulls.length, 8);
-  assert.equal(pulls.filter(pr => pr.base === "main").length, 4);
   assert.deepEqual(repo.tags().sort(), [...published].sort());
 });
 
