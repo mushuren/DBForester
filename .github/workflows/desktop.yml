@@ -1,0 +1,158 @@
+name: Desktop packages
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            target: win32-x64
+          - runner: ubuntu-24.04
+            target: linux-x64
+            format: deb
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+            format: deb
+          - runner: ubuntu-24.04
+            target: linux-x64
+            format: rpm
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+            format: rpm
+          - runner: macos-15-intel
+            target: darwin-x64
+          - runner: macos-15
+            target: darwin-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      DESKTOP_TARGET: ${{ matrix.target }}
+      DESKTOP_LINUX_FORMAT: ${{ matrix.format }}
+      DESKTOP_UPDATE_URL: ${{ vars.DESKTOP_UPDATE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci
+      - name: Install Linux packaging and display dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth openbox dbus-x11 libgtk-3-0t64 libgbm1 libasound2t64 \
+            libnss3 libsecret-1-0 libgssapi-krb5-2 libxss1 libxtst6 libnotify4 xz-utils
+          if [[ "$DESKTOP_LINUX_FORMAT" == rpm ]]; then
+            sudo apt-get install -y rpm
+            command -v rpmbuild
+          fi
+          docker version
+      - run: npm run desktop:prepare
+      - run: npm run desktop:dist
+      - run: npm run verify:licenses
+      - name: Verify build source and package metadata
+        id: bundle
+        run: node --import tsx scripts/verify/desktop-package.ts
+      - name: Check packaged desktop on Windows
+        if: runner.os == 'Windows'
+        run: npm run verify:desktop-platform
+      - name: Check Windows lifecycle, installation, migration, removal and updates
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          HOST_TYPE: ${{ runner.environment }}
+        run: |
+          if ($env:HOST_TYPE -ne 'github-hosted') { throw 'Requires a disposable GitHub-hosted runner' }
+          $archive = Join-Path $env:RUNNER_TEMP 'mongodb.zip'
+          $server = Join-Path $env:RUNNER_TEMP 'mongodb'
+          node --import tsx scripts/desktop/download.ts 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.38.zip' $archive
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '85147ae32f9bb9a2e5a0a3875b0ffcc4423ab7a49bc4f75cb4bbc9811883d3de') {
+            throw 'MongoDB server archive checksum mismatch'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $server
+          $mongod = @(Get-ChildItem -LiteralPath $server -Filter mongod.exe -File -Recurse)
+          if ($mongod.Count -ne 1) { throw 'Expected one MongoDB server binary' }
+          $env:MONGO_BIN_DIR = $mongod[0].DirectoryName
+          $env:MONGO_TOOLS_DIR = (Resolve-Path '.runtime/desktop/win32-x64/database-tools/bin').Path
+          npm run verify:desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run verify:desktop-lifecycle
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --import tsx scripts/verify/installer-options.ts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($test in 'verify:uninstall', 'verify:installer-scope', 'verify:desktop-updates') {
+            npm run $test
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          npm run verify:installer
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Check desktop from the disk image
+        if: runner.os == 'macOS'
+        env:
+          INSTALLER: ${{ steps.bundle.outputs.installer }}
+        run: |
+          hdiutil verify "$INSTALLER"
+          mountpoint=$(mktemp -d "$RUNNER_TEMP/dbforester.XXXXXX")
+          hdiutil attach -nobrowse -readonly -mountpoint "$mountpoint" "$INSTALLER"
+          trap 'hdiutil detach "$mountpoint"' EXIT
+          DESKTOP_EXECUTABLE="$mountpoint/DBForester.app/Contents/MacOS/DBForester" npm run verify:desktop-platform
+      - name: Check Linux desktop and install in isolated containers
+        if: runner.os == 'Linux'
+        env:
+          INSTALLER: ${{ steps.bundle.outputs.installer }}
+        run: |
+          xvfb-run --auto-servernum sh -c 'openbox >/tmp/dbforester-openbox.log 2>&1 & npm run verify:desktop-platform'
+          bash scripts/verify/linux-install.sh "$INSTALLER"
+      - name: Require the installer before upload
+        shell: bash
+        env:
+          INSTALLER: ${{ steps.bundle.outputs.installer }}
+        run: test -s "$INSTALLER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.bundle.outputs.artifact }}
+          path: |
+            ${{ steps.bundle.outputs.installer }}
+            ${{ steps.bundle.outputs.installer }}.blockmap
+            ${{ steps.bundle.outputs.directory }}/latest*.yml
+            dist/desktop/build-info.json
+            artifacts/desktop/platform-*/platform-results.json
+            artifacts/desktop/*/results.json
+            artifacts/desktop/*/installer-results.json
+            artifacts/desktop/install-linux-*/*.log
+            artifacts/desktop/install-linux-*/*-platform-results.json
+          if-no-files-found: error
+
+  summary:
+    name: Build summary
+    needs: package
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify installers across all attempts of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_RESULT: ${{ needs.package.result }}
+        run: node --import tsx scripts/verify/desktop-summary.ts

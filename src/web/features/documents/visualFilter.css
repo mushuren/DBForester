@@ -1,0 +1,44 @@
+.dq-filter-mode {display:inline-flex;flex:none;border-radius:6px;background:#edf3f0;padding:2px;gap:2px;}
+.dq-filter-mode button {padding:2px 9px;background:transparent;border:0;color:#536961;font:inherit;font-size:13px;line-height:20px;cursor:pointer;border-radius:4px;}
+.dq-filter-mode button[aria-pressed=true] {background:#fff;color:#086653;font-weight:600;box-shadow:0 1px 3px #0d403326;}
+.dq-filter-mode button:focus-visible {outline:2px solid #17836d;outline-offset:1px;}
+.vf-main,.vf-group,.vf-values {display:grid;min-width:0;gap:6px;}
+.vf-controls,.vf-value,.vf-string,.vf-option {display:flex;align-items:center;gap:6px;min-width:0;}
+.vf-controls {flex-wrap:wrap;gap:2px 6px;}
+.vf-controls .ant-select {min-width:132px;}
+.vf-controls button {color:#32645a;}
+.vf-controls .vf-inspect {color:#086653;margin-left:auto;}
+.vf-row {display:grid;grid-template-columns:minmax(130px,1fr) 135px minmax(260px,1.9fr) 32px;align-items:start;gap:8px;}
+.vf-field,.vf-op {min-width:0;}
+.vf-field>.ant-select,.vf-op>.ant-select {width:100%;}
+.vf-value>.ant-select:first-child {flex:none;width:122px;}
+.vf-values>.ant-btn {justify-self:start;}
+.vf-option {justify-content:space-between;}
+.vf-option span {overflow:hidden;text-overflow:ellipsis;}
+.vf-option small {color:#53675f;}
+.vf-input {flex:1;min-width:0;}
+.vf-value input,.vf-value textarea {min-width:0;}
+.vf-value .ant-input-affix-wrapper {min-height:32px;padding-block:2px;}
+.vf-value .ant-input-affix-wrapper input {min-width:0;}
+.vf-value .vf-string textarea {flex:1;}
+.vf-string button {font-size:12px;}
+.vf-message {color:#606f69;line-height:32px;padding-inline-start:4px;}
+.vf-group {padding:6px 8px 8px 14px;border-left:3px solid #7ebead;background:#f4f8f6;border-radius:4px;}
+.vf-error {color:#b42318;margin-block:4px 0;font-size:13px;}
+.vf-field small,.vf-values small,.vf-notice {color:#995300;font-size:12px;line-height:18px;}
+.vf-notice {margin:0 0 4px;overflow-wrap:anywhere;}
+.visual-filter {padding:3px 2px 4px;}
+@media(max-width:720px){
+ .vf-row {grid-template-columns:minmax(0,1fr) 117px 28px;gap:6px 4px;}
+ .vf-values {grid-column:1/-1;grid-row:2;}
+ .vf-field .ant-select,.vf-op .ant-select {font-size:13px;}
+ .vf-value>.ant-select:first-child {width:106px;font-size:13px;}
+ .vf-value {gap:4px;}
+ .vf-row>.ant-btn {width:28px;}
+ .vf-controls {gap:4px;}
+ .vf-controls .ant-select {min-width:122px;font-size:13px;}
+ .vf-controls .ant-btn {font-size:13px;padding-inline:4px;}
+ .vf-group {padding:6px;}
+ .dq-query .dq-tabs {gap:4px;}
+ .dq-filter-mode button {padding:2px 6px;}
+}

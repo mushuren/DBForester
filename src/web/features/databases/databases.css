@@ -1,0 +1,19 @@
+.database-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin-bottom:16px; }
+.database-toolbar .ant-input-affix-wrapper { width:280px; max-width:100%; }
+.database-toolbar .ant-select { min-width:116px; margin-inline-start:auto; }
+.database-list .ant-table-cell { font-variant-numeric:tabular-nums; }
+.database-list .database-name { display:flex; gap:8px; align-items:center; }
+.workspace-content .database-list .database-name .ant-btn-link { padding:0; min-width:0; max-width:100%; white-space:pre-wrap; }
+.database-name .ant-tag { margin:0; flex:none; }
+.database-pending { color:#8a9695; }
+.database-list .ant-pagination { margin-top:16px; justify-content:flex-end; flex-wrap:wrap; }
+.database-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 14px; margin:8px 0 0; }
+.database-metrics dt { color:#5c6c70; font-size:12px; }
+.database-metrics dd { margin:0; }
+@media(max-width:767px) {
+  .database-toolbar .ant-input-affix-wrapper { width:100%; }
+  .database-toolbar .database-sort { min-width:156px; margin:0; }
+  .database-toolbar>span:not(.ant-input-affix-wrapper) { flex-basis:100%; }
+  .database-toolbar .ant-typography { order:1; }
+  .database-list .database-name { font-weight:600; }
+}

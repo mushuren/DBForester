@@ -1,0 +1,101 @@
+@import './dialog-metrics.css';
+
+/* Allow the usual 100px top offset to shrink before scrolling the body. */
+.ant-modal-wrap.app-dialog-wrap {
+  --dialog-inset: var(--desktop-chrome-height, 0px);
+  top: var(--dialog-inset);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+}
+.ant-modal-wrap.app-dialog-wrap::before {
+  content: "";
+  flex: 0 1 max(0px, calc(92px - var(--dialog-inset)));
+}
+.ant-modal-wrap.app-dialog-wrap.ant-modal-centered::before { display: none; }
+.ant-modal-wrap.app-dialog-wrap > .ant-modal {
+  top: 0;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+.ant-modal-wrap.app-dialog-wrap.ant-modal-centered > .ant-modal { margin-block: auto; }
+.app-dialog-wrap .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--dialog-inset) - 16px);
+  padding: var(--dialog-y) var(--dialog-x);
+}
+.app-dialog-wrap .ant-modal-header {
+  flex: none;
+  margin-bottom: var(--dialog-title-gap);
+  padding-inline-end: 28px;
+}
+.app-dialog-wrap .ant-modal-header,
+.app-dialog-wrap .ant-modal-confirm-title,
+.app-dialog-wrap .ant-modal-confirm-body > .anticon,
+.app-dialog-wrap [data-dialog-drag] {
+  touch-action: none;
+  user-select: none;
+}
+/* Include the last child's existing margin in the draggable intro. */
+.app-dialog-wrap [data-dialog-drag="intro"] { display: flow-root; }
+.app-dialog-wrap .ant-modal-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.app-dialog-wrap .ant-modal-body > :first-child,
+.app-dialog-wrap .ant-modal-confirm-content > :first-child,
+.app-side-drawer .ant-drawer-body > :first-child { margin-block-start: 0; }
+.app-dialog-wrap .ant-modal-body > :last-child,
+.app-dialog-wrap .ant-modal-body > form:last-child > .ant-form-item:last-child,
+.app-dialog-wrap .ant-modal-confirm-content > :last-child,
+.app-side-drawer .ant-drawer-body > :last-child { margin-block-end: 0; }
+
+/* Ant Design nests both the title and the actions inside the confirm body. */
+.app-dialog-wrap .ant-modal-confirm .ant-modal-body,
+.app-dialog-wrap .ant-modal-confirm-body-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.app-dialog-wrap .ant-modal-confirm-body,
+.app-dialog-wrap .ant-modal-confirm-paragraph { min-height: 0; }
+.app-dialog-wrap .ant-modal-confirm-paragraph { align-self: stretch; row-gap: var(--dialog-title-gap); }
+.app-dialog-wrap .ant-modal-confirm-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.app-dialog-wrap .ant-modal-confirm-btns,
+.app-dialog-wrap .ant-modal-footer {
+  flex: none;
+  margin-top: var(--dialog-footer-gap);
+}
+
+.app-side-drawer .ant-drawer-content-wrapper { max-width: 100%; }
+.app-side-drawer .ant-drawer-header { padding: 16px 24px; }
+.app-side-drawer .ant-drawer-body { min-width: 0; padding: 24px; }
+.app-side-drawer .ant-drawer-footer { padding: 8px 24px; }
+
+.app-dialog-wrap .ant-modal-confirm-btns,
+.app-dialog-wrap .ant-modal-footer,
+.app-side-drawer .ant-drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--dialog-button-gap, 8px);
+}
+.app-dialog-wrap .ant-modal-confirm-btns > .ant-btn + .ant-btn,
+.app-dialog-wrap .ant-modal-footer > .ant-btn + .ant-btn { margin-inline-start: 0; }
+.app-dialog-wrap .ant-modal-footer > .ant-space,
+.app-side-drawer .ant-drawer-footer > .ant-space { justify-content: flex-end; }
+
+@media (max-width: 600px) {
+  .app-dialog-wrap .ant-modal-content,
+  .app-side-drawer .ant-drawer-header,
+  .app-side-drawer .ant-drawer-footer { padding-inline: 16px; }
+  .app-side-drawer .ant-drawer-body { padding: 16px; }
+}

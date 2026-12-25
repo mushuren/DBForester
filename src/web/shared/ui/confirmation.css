@@ -1,0 +1,12 @@
+.confirm-content { display:grid; gap:14px; min-width:0; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.confirm-target { margin-top:8px; padding:16px; border:1px solid #ebd399; border-radius:10px; background:#fffbef; color:#43311a; min-width:0; overflow-wrap:anywhere; }
+.confirm-target label { display:block; font-size:14px; font-weight:600; }
+.confirm-token, .confirm-target input.ant-input { font-family:Consolas,"SFMono-Regular","Microsoft YaHei",monospace; letter-spacing:.02em; }
+.confirm-token { display:inline-block; font-size:21px; font-weight:700; line-height:1.45; white-space:break-spaces; max-width:100%; padding:3px 10px; margin:9px 0 12px; border-radius:6px; background:#ffe08b; color:#422b00; }
+.confirm-target input.ant-input { font-size:18px; min-height:42px; }
+.confirm-feedback { display:flex; align-items:baseline; gap:6px; margin-top:8px; font-size:13px; color:#695636; }
+.confirm-feedback.bad { color:#a9231c; }
+.confirm-feedback.ok { color:#09654a; font-weight:600; }
+.ant-modal-confirm .ant-modal-confirm-content:has(.confirm-content) { width:100%; }
+@media(max-width:575px){ .confirm-target { padding:12px; } .confirm-token { font-size:20px; } }
+.confirm-token { box-sizing:border-box; overflow-wrap:anywhere; }

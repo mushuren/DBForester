@@ -1,0 +1,16 @@
+.app-dialog-wrap, .desktop-prompt {
+  --dialog-x: 24px;
+  --dialog-y: 20px;
+  --dialog-title-gap: 8px;
+  --dialog-footer-gap: 12px;
+  --dialog-button-gap: 8px;
+}
+.app-dialog-wrap .ant-modal-title,
+.app-dialog-wrap .ant-modal-confirm-title,
+.app-side-drawer .ant-drawer-title,
+.desktop-prompt h1 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

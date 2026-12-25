@@ -1,0 +1,5 @@
+.desktop-exit-impacts {margin:0;padding:16px 18px 16px 36px;border:1px solid #e4ebe7;border-radius:8px;background:#f7f9f8;color:#354b42;line-height:1.75;}
+.desktop-exit-impacts li+li {margin-top:8px;}
+.desktop-exit-impacts li::marker {color:#8a9c92;}
+.desktop-exit-note {margin:16px 0 0;color:#687b72;font-size:13px;line-height:1.75;}
+.desktop-exit-body>.ant-alert {margin-bottom:12px;}

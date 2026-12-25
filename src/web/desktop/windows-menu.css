@@ -1,0 +1,61 @@
+/* The submenu is a separate portal. Scope all overrides to the desktop menus. */
+.desktop-menu-trigger {
+  height: 30px;
+  min-width: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: default;
+  white-space: nowrap;
+  app-region: no-drag;
+}
+.desktop-menu-trigger:hover { background: #e7f1eb; }
+.desktop-menu-trigger[aria-expanded=true] { background: #dceee6; color: #147d64; }
+.desktop-menu-trigger:focus-visible { outline: 2px solid #147d64; outline-offset: -2px; }
+.desktop-menu-popup { z-index: 1060; min-width: 236px; }
+.desktop-menu-popup, .desktop-menu-submenu { app-region: no-drag; }
+
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu,
+.desktop-tray-menu {
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e0e8e3;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px #0c29251a;
+}
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu :is(.ant-dropdown-menu-item, .ant-dropdown-menu-submenu-title),
+.desktop-tray-menu [role=menuitem] {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: #172d29;
+  font-size: 14px;
+  line-height: 22px;
+}
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu .desktop-menu-checked {
+  background: #dceee6;
+  color: #147d64;
+}
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu :is(.ant-dropdown-menu-item-active, .ant-dropdown-menu-item:hover, .ant-dropdown-menu-submenu-active > .ant-dropdown-menu-submenu-title, .ant-dropdown-menu-submenu-title:hover):not(.ant-dropdown-menu-item-disabled),
+.desktop-tray-menu [role=menuitem]:is(:hover, :focus-visible) {
+  background: #e7f1eb;
+  color: #147d64;
+}
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu .ant-dropdown-menu-item-disabled {
+  background: transparent;
+  color: #a0aca6;
+}
+:is(.desktop-menu-popup, .desktop-menu-submenu) .ant-dropdown-menu .ant-dropdown-menu-item-divider,
+.desktop-tray-menu [role=separator] {
+  height: 1px;
+  margin: 4px 0;
+  background: #e4ebe7;
+}
+.desktop-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; white-space: nowrap; }
+.desktop-menu-row kbd { font: 12px "Segoe UI", sans-serif; color: #74827c; }
+.desktop-menu-popup .ant-dropdown-menu-item-disabled kbd { color: inherit; }

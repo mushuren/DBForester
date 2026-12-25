@@ -1,0 +1,33 @@
+# Text files
+* text=auto eol=lf
+
+# TypeScript
+*.ts text
+*.tsx text
+*.cts text
+
+# Web
+*.html text
+*.css text
+*.svg text
+
+# Configuration
+*.json text
+*.toml text
+*.yml text
+.npmrc text
+
+# Documentation
+*.md text
+
+# Git configuration
+.gitattributes text
+.gitignore text
+
+# Desktop installer
+*.nsh text
+
+# Images and application icons
+*.png binary
+*.gif binary
+*.ico binary

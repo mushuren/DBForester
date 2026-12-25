@@ -1,0 +1,14 @@
+[server]
+host = "127.0.0.1"
+port = 9100
+
+[storage]
+data_dir = "./data"
+
+[security]
+cookie_secure = false
+# HTTPS 反向代理部署时设置浏览器访问来源，并将 cookie_secure 改为 true。
+# public_origin = "https://dbforester.example.com"
+
+# [tools]
+# directory = "./mongodb-tools/bin"

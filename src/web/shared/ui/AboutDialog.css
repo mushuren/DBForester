@@ -1,0 +1,14 @@
+.app-about .ant-modal-mask,.app-about .ant-modal-wrap {z-index:1100;}
+.app-about .ant-modal {max-width:calc(100% - 24px);}
+.app-about-title {display:flex;align-items:center;gap:12px;}
+.app-about-description {margin:0 0 12px;color:#687b72;}
+.app-about-version {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:16px;}
+.app-about-version strong {font-size:16px;font-weight:600;overflow-wrap:anywhere;}
+.app-about-technical {border-top:1px solid #edf1ef;padding:16px 0 12px;}
+.app-about-technical:last-child {padding-bottom:0;}
+.app-about-details {display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;margin:4px 0;font-size:13px;}
+.app-about-details:last-child {margin-bottom:0;}
+.app-about-details dt {color:#74827c;}
+.app-about-details dd {margin:0;overflow-wrap:anywhere;user-select:text;}
+.app-about-commit {font-family:"Cascadia Code",Consolas,monospace;font-size:12px;}
+.app-about-loading {padding:32px;text-align:center;}

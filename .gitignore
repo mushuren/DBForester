@@ -1,0 +1,67 @@
+# Environment files
+.env
+.env.*
+.envrc
+!.env.example
+!.env.simple
+!.env.template
+
+# Local configuration
+*.local.toml
+
+# Node.js dependencies
+node_modules/
+
+# TypeScript and Vite
+*.tsbuildinfo
+.vite/
+.vite-temp/
+/vite.config.ts.timestamp-*.mjs
+
+# Build and distribution
+/dist/
+/out/
+
+# Runtime resources
+/.runtime/
+
+# DBForester instance data, including keys in custom data directories
+/data/
+instance.json
+instance-secrets.json
+
+# SQLite databases, instance locks and sidecar files
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# TLS and code signing credentials
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+
+# Tests and verification
+/artifacts/
+/coverage/
+
+# Temporary files and directories
+/temp/
+*.tmp
+*.temp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and IDEs
+.idea/
+.run/
+.vscode/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini

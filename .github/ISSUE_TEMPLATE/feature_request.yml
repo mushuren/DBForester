@@ -1,0 +1,25 @@
+name: 功能建议
+description: 说明希望改进的使用场景
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请移除示例及截图中的数据库凭据、业务数据和个人信息。安全问题请按仓库根目录 SECURITY.md 私下报告。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景
+      description: 你想完成什么工作，遇到了什么困难？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望的效果
+      description: 可以举例说明改进后如何完成该操作。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已尝试的替代方法

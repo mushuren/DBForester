@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+.desktop-prompt {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #fff;
+  font-size: 14px;
+  line-height: 22px;
+  color: #354b42;
+}
+.desktop-prompt header {
+  position: relative;
+  flex: none;
+  padding: var(--dialog-y) calc(var(--dialog-x) + 28px) var(--dialog-title-gap) var(--dialog-x);
+  app-region: drag;
+  user-select: none;
+}
+.desktop-prompt h1 { display: flex; align-items: center; gap: 10px; margin: 0; white-space: nowrap; }
+.desktop-prompt h1 .anticon { color: #d99a2b; font-size: 20px; }
+.desktop-prompt .prompt-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #00000073;
+  app-region: no-drag;
+}
+.desktop-prompt .prompt-close:hover:not(:disabled) { color: #172d29; }
+.desktop-prompt main {
+  min-height: 0;
+  flex: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--dialog-x);
+}
+.prompt-content { display: flow-root; overflow-wrap: anywhere; }
+.prompt-content p { margin: 0; }
+.prompt-content .prompt-detail,
+.prompt-content .desktop-exit-note { color: #687b72; margin-top: 8px; }
+.prompt-content .desktop-exit-impacts + .pending-edits-list { margin-top: 8px; }
+.desktop-prompt footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--dialog-button-gap);
+  padding: var(--dialog-footer-gap) var(--dialog-x) var(--dialog-y);
+}
+.desktop-prompt footer .ant-checkbox-wrapper { margin-inline-end: auto; }
+.desktop-prompt footer .ant-btn { height: 32px; }
