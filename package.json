@@ -1,7 +1,7 @@
 {
   "name": "dbforester",
   "version": "0.0.0",
-  "description": "面向 MongoDB 的数据库管理工具",
+  "description": "面向 MongoDB 的数据库运维工具",
   "author": "DBForester contributors",
   "license": "Apache-2.0",
   "main": "dist/desktop/desktop/main.js",
