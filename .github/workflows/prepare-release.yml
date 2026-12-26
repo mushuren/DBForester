@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '发行版本，例如 0.1.0-rc.1 或 0.1.0'
+        description: 'Release version (without the "v" prefix)'
         required: true
         type: string
 
