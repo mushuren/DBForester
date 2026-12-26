@@ -14,7 +14,7 @@ export async function readAppInfo(file: string, installed?: Pick<AppInfo, "name"
   const { builtAt, commit, version } = data;
   return {
     name: installed?.name ?? productName,
-    description: "面向 MongoDB 的数据库管理工具",
+    description: "面向 MongoDB 的数据库运维工具",
     version: installed?.version ?? (typeof version === "string" && semver.valid(version) ? version : "未提供"),
     platform: process.platform,
     arch: process.arch,
