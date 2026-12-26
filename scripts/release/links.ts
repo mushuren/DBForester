@@ -1,5 +1,11 @@
 import { GFM, parser } from "@lezer/markdown";
-import type { Release } from "./version.js";
+
+interface LinkSource {
+  repository: string;
+  sha: string;
+  notesPath: string;
+  directories: ReadonlySet<string>;
+}
 
 const markdown = parser.configure(GFM);
 
@@ -36,22 +42,23 @@ function destinations(notes: string) {
   return { images, links };
 }
 
-export function releaseLinks(notes: string, release: Release, repository: string, directories: ReadonlySet<string>) {
+export function releaseLinks(notes: string, { repository, sha, notesPath, directories }: LinkSource) {
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("发布说明链接需要完整的发行提交 SHA");
   const { images, links } = destinations(notes);
-  const base = new URL(release.notes, "https://github.com/");
+  const base = new URL(notesPath, "https://github.com/");
   let result = "";
   let offset = 0;
   for (const { from, to, image, label } of links) {
     const href = notes.slice(from, to);
     if (!href || /^(?:[a-z][a-z\d+.-]*:|\/\/|#|\?)/i.test(href)) continue;
-    // 先在仓库根目录内解析相对路径，再拼接标签，避免 ../ 改变版本或仓库。
+    // 先在仓库根目录内解析相对路径，再拼接提交 SHA，避免 ../ 改变版本或仓库。
     const path = href.split(/[?#]/, 1)[0];
     const unescaped = path.replaceAll("\\(", "%28").replaceAll("\\)", "%29");
     const file = new URL(unescaped, base).pathname.slice(1).replace(/\/$/, "");
     const kind = !file || directories.has(file) ? "tree" : "blob";
     const prefix = image || (label && images.has(label))
-      ? `https://raw.githubusercontent.com/${repository}/${release.tag}`
-      : `https://github.com/${repository}/${kind}/${release.tag}`;
+      ? `https://raw.githubusercontent.com/${repository}/${sha}`
+      : `https://github.com/${repository}/${kind}/${sha}`;
     result += notes.slice(offset, from) + prefix + (file ? "/" + file : "") + href.slice(path.length);
     offset = to;
   }
