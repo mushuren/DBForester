@@ -20,7 +20,7 @@
 ### 首次配置
 
 1. 确认默认分支 `main` 已包含 [Prepare release](../.github/workflows/prepare-release.yml)、[Release](../.github/workflows/release.yml)、[Sync release](../.github/workflows/sync-release.yml)、[CI](../.github/workflows/ci.yml)、[Desktop packages](../.github/workflows/desktop.yml) 及配套脚本。只有默认分支包含手动工作流，Actions 页面才会显示相应的[运行入口](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)。
-2. 打开 **Settings → Actions → General → Workflow permissions**，默认权限可保持只读。勾选 **Allow GitHub Actions to create and approve pull requests** 并保存。工作流使用内置 `GITHUB_TOKEN`，按任务申请写入权限，只创建 PR，审核和合并由维护者完成。详见 [Actions 权限设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)。
+2. 打开 **Settings → Actions → General → Workflow permissions**，默认权限可保持只读。勾选 **Allow GitHub Actions to create and approve pull requests** 并保存，供 Sync release 使用内置 `GITHUB_TOKEN` 创建同步 PR。维护者自行创建准备 PR，并负责审核和合并两个 PR。详见 [Actions 权限设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)。
 3. 在 **Settings → General → Pull Requests** 允许 Merge Commit。在 **Settings → Rulesets** 核对 `main`、`release/*` 和标签的保护规则。工作流需要创建发布分支、任务分支和新标签。若规则限制创建，先核对规则范围和授权，保留已有的 PR、必需检查、禁止强推和删除保护。
 
 
@@ -31,14 +31,16 @@
 
 | 位置 | 维护者操作 | 自动结果 |
 | --- | --- | --- |
-| Actions → Prepare release | 点击 **Run workflow**，选择 `main`，输入 `0.1.0-rc.1` 并运行 | 创建或复用 `release/0.1.0`，从该分支创建 `chore/prepare-0.1.0-rc.1`，更新两个版本文件，生成说明并提交准备 PR |
-| Pull requests → 准备 PR | 按 PR 正文链接编辑 `docs/release-notes/v0.1.0-rc.1.md`，保留版本标题，替换占位符并删除空章节，提交到当前准备分支 | CI 检查版本、说明及变更范围。准备 PR 仅包含 `package.json`、`package-lock.json` 和本次说明 |
+| Actions → Prepare release | 点击 **Run workflow**，选择 `main`，输入 `0.1.0-rc.1` 并运行 | 创建或复用 `release/0.1.0` 和准备分支 `chore/prepare-0.1.0-rc.1`。首次准备时将两个版本文件和发布说明模板提交到准备分支，不创建 PR |
+| Prepare release → Summary | 点击 **Edit release notes** 编辑 `docs/release-notes/v0.1.0-rc.1.md`，保留版本标题，替换占位符并删除空章节。直接提交到准备分支，也可在本地修改后推送到该分支 | 创建 PR 前可多次提交到准备分支，不触发项目 CI |
+| Summary → Review changes | 确认仅修改 `package.json`、`package-lock.json` 并新增本次发布说明 | 显示准备分支与发布分支的差异 |
+| Summary → Create pull request | 核对预填的标题、正文、来源分支和目标分支 `release/0.1.0`，在表单中点击 **Create pull request** | 创建准备 PR 后启动四项 CI 检查，包括版本、说明及变更范围校验。后续推送到该准备分支会重新触发检查 |
 | 准备 PR → Merge pull request | 核对目标为 `release/0.1.0`，检查通过后使用 Merge Commit 合并，暂停向该发布分支合入其他改动 | Release 核对准备 PR 和合并提交的 CI，调用 Desktop packages 构建并验收七个安装包。普通修复 PR 不启动发行 |
 | Actions → Release → Summary | 确认所有任务成功，打开草稿链接，按[发布验收](#发布验收)补验自动化未覆盖的项目 | 工作流将安装包按版本命名，生成 `SHA256SUMS.txt`，在同一提交上创建附注标签 `v0.1.0-rc.1`，上传七个安装包和校验文件后停止 |
 | Releases → 编辑草稿 | 核对说明、标签、提交、八份附件及签名状态。确认 RC 已标为预发布且不设为 Latest，点击 **Publish release** | Sync release 重新下载公开附件，核对安装包、校验文件和附注标签中的摘要，从最新 `main` 创建 `chore/sync-release-0.1.0-rc.1`，只合入发行标签指向的提交并创建同步 PR |
 | Pull requests → 同步 PR | 检查主干的新功能及较高版本号仍保留，使用 Merge Commit 合入 `main` | 主干记录本次发行历史。按[发布完成条件](#发布完成条件)复核并归档 |
 
-两个 PR 如显示 **Approve workflows to run**，先核对修改再点击，等待检查完成。这一步授权运行 [机器人创建的 PR 检查](https://docs.github.com/en/actions/concepts/security/github_token)，仍需单独审核并合并 PR。
+同步 PR 如显示 **Approve workflows to run**，先核对修改再点击，等待检查完成。这一步授权运行 [机器人创建的 PR 检查](https://docs.github.com/en/actions/concepts/security/github_token)，仍需单独审核并合并 PR。
 
 **公开仓库中的标签在草稿发布前就已可见。** Alpha、Beta 和 RC 公开后均可下载。当前自动流程不使用 Windows 或 macOS 发布者证书，不执行 Apple 公证。正式版如启用 Windows 在线更新，另按[更新源验收](#windows-更新源与升级验收)分发更新文件。
 
@@ -48,7 +50,7 @@
 
 ### 中断后继续
 
-- **准备中断**时，核对已创建的分支和 PR，使用原版本重试。已有准备分支上的人工说明会保留，基线不符时停止。
+- **准备中断**时，核对已创建的分支，使用原版本重试。已有准备分支上的人工说明会保留，基线不符时停止。已创建准备 PR 时，直接在原 PR 中继续审核。
 - **构建或上传中断**时，在原运行选择 [Re-run failed jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)。同次运行可以复用已通过的产物。标签已创建时仅允许使用相同提交和摘要补传缺少的附件。不要重新打包覆盖已有标签。
 - **下载核对或同步失败**时，先核对公开文件及工作流日志。网络故障可重试，摘要不符时按[失败处理与回退](#失败处理与回退)处置。无法自动解决的冲突按[发布与复核](#发布与复核)在独立同步分支处理。
 
@@ -200,6 +202,8 @@ if ($releaseVersion -cnotmatch $versionPattern -or $releaseVersion.Split('-')[0]
 ## 审查并固定发布提交
 
 在准备分支按[发布说明模板](#发布说明模板)编写中文说明，列出用户可见的变化、升级要求和已知问题。每个版本在[发布说明目录](release-notes/)保留一份文件，例如 `v1.2.3-rc.1.md` 或 `v1.2.3.md`。构建和验收信息另存到发布记录。
+
+仓库内的链接以发布说明文件所在目录为基准使用相对路径，例如 `[快速开始](../../README.md#快速开始)`。Release 工作流生成草稿时，会用已验收的完整发行提交 SHA 将文件、目录和图片的相对链接转换为绝对地址，保留外部链接和页内锚点。手动创建草稿时也须核对这些地址使用同一提交的完整 SHA。
 
 在独立工作目录按[开发环境指南](DEVELOPMENT.md#安装依赖)安装依赖。保留仓库的 `.npmrc`，按锁文件安装，记录操作系统、架构及 `node --version`、`npm --version` 的结果。依次运行单元测试、构建和许可证检查。
 
