@@ -51,7 +51,7 @@
 ### 中断后继续
 
 - **准备中断**时，核对已创建的分支，使用原版本重试。已有准备分支上的人工说明会保留，基线不符时停止。已创建准备 PR 时，直接在原 PR 中继续审核。
-- **构建或上传中断**时，在原运行选择 [Re-run failed jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)。同次运行可以复用已通过的产物。标签已创建时仅允许使用相同提交和摘要补传缺少的附件。不要重新打包覆盖已有标签。
+- **构建或上传中断**时，在原运行选择 [Re-run failed jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)，复用同次运行中尚未过期的产物。若尚未打标签，还需重跑产物已过期的打包任务。标签已创建时仅允许使用相同提交和摘要补传缺少的附件。不要重新打包覆盖已有标签。
 - **下载核对或同步失败**时，先核对公开文件及工作流日志。网络故障可重试，摘要不符时按[失败处理与回退](#失败处理与回退)处置。无法自动解决的冲突按[发布与复核](#发布与复核)在独立同步分支处理。
 
 以下命令供手动分步发布和故障核对使用。自动流程已完成的操作无需重复执行。
@@ -305,7 +305,9 @@ if ($LASTEXITCODE -ne 0) { throw '无法触发桌面构建' }
 
 确认目标平台的构建和检查均通过，再下载对应产物。对下载的文件逐一验证签名并完成安装及业务验收。不得用其他构建的测试结果代替。
 
-七项独立打包任务结束后，在运行的 **Summary** 页查看 **Build summary**。仅重跑失败任务时，汇总表也会列出同一运行中此前成功的产物。确认七项核验通过，按表中链接下载并解压，用表中的大小和 SHA-256 核对安装包本身。GitHub 的 Artifact 摘要用于校验外层 ZIP。
+手动构建和自动发布的 Actions Artifacts 均从各自上传时起保留 1 天，过期不影响已上传的 Release 附件。
+
+七项独立打包任务结束后，在运行的 **Summary** 页查看 **Build summary**。仅重跑失败任务时，汇总表也会列出同一运行中此前成功且未过期的产物。确认七项核验通过，按表中链接下载并解压，用表中的大小和 SHA-256 核对安装包本身。GitHub 的 Artifact 摘要用于校验外层 ZIP。
 
 Windows 和 macOS 产物名为 `desktop-<目标标识>`，Linux 为 `desktop-<目标标识>-<格式>`，例如 `desktop-linux-arm64-rpm`。逐项核对安装包、`dist/desktop/build-info.json`、平台验收报告和适用的更新文件。其他工作流可通过 `workflow_call` 复用这套构建，调用方须允许 `contents: read` 和 `actions: read`。工作流仅上传到 Actions，不创建标签或 Release。
 
