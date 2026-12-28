@@ -131,6 +131,7 @@ jobs:
             artifacts/desktop/install-linux-*/*.log
             artifacts/desktop/install-linux-*/*-platform-results.json
           if-no-files-found: error
+          retention-days: 1
 
   summary:
     name: Build summary
