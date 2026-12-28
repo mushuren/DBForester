@@ -301,7 +301,9 @@ if ($LASTEXITCODE -ne 0) { throw '无法触发桌面构建' }
 
 确认目标平台的构建和检查均通过，再下载对应产物。对下载的文件逐一验证签名并完成安装及业务验收。不得用其他构建的测试结果代替。
 
-七项独立打包任务结束后，在运行的 **Summary** 页查看 **Build summary**。仅重跑失败任务时，汇总表也会列出同一运行中此前成功的产物。确认七项核验通过，按表中链接下载并解压，用表中的大小和 SHA-256 核对安装包本身。GitHub 的 Artifact 摘要用于校验外层 ZIP。
+手动构建和自动发布的 Actions Artifacts 均从各自上传时起保留 1 天，过期不影响已上传的 Release 附件。
+
+七项独立打包任务结束后，在运行的 **Summary** 页查看 **Build summary**。仅重跑失败任务时，汇总表也会列出同一运行中此前成功且未过期的产物。确认七项核验通过，按表中链接下载并解压，用表中的大小和 SHA-256 核对安装包本身。GitHub 的 Artifact 摘要用于校验外层 ZIP。
 
 Windows 和 macOS 产物名为 `desktop-<目标标识>`，Linux 为 `desktop-<目标标识>-<格式>`，例如 `desktop-linux-arm64-rpm`。逐项核对安装包、`dist/desktop/build-info.json`、平台验收报告和适用的更新文件。其他工作流可通过 `workflow_call` 复用这套构建，调用方须允许 `contents: read` 和 `actions: read`。工作流仅上传到 Actions，不创建标签或 Release。
 

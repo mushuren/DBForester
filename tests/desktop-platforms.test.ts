@@ -162,6 +162,7 @@ test("the manual and reusable desktop workflow builds each native installer exac
   assert.ok(upload.with.path.split("\n").includes("${{ steps.bundle.outputs.installer }}"));
   assert.ok(upload.with.path.split("\n").includes("artifacts/desktop/*/installer-results.json"));
   assert.equal(upload.with["if-no-files-found"], "error");
+  assert.equal(upload.with["retention-days"], 1);
   assert.equal(job.steps.at(-2).env.INSTALLER, "${{ steps.bundle.outputs.installer }}");
   assert.equal(job.steps.at(-2).run, 'test -s "$INSTALLER"');
 });
