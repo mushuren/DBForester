@@ -24,7 +24,7 @@
   <a href="CONTRIBUTING.md">贡献</a>
 </p>
 
-![DBForester 桌面工作台展示星河书库的副本集拓扑、访问权限和运行摘要](assets/readme/overview.png)
+![DBForester 桌面工作台展示星河书库的副本集拓扑、访问权限和运行摘要](assets/readme/overview.webp)
 
 
 
@@ -36,7 +36,7 @@
 
 每个用途分组都对应一个 MongoDB 自定义角色。你可以按组批量授权，换用其他客户端也能继续管理这些角色。创建用户或重置密码成功后，可一键复制含密码的连接 URI。请通过安全渠道交付。
 
-![搜索 book 并打开 book_editor 的详情，查看单独授予的 catalog 读写角色和从图书编目组继承的 library 只读角色](assets/readme/permissions.gif)
+![搜索 book 并打开 book_editor 的详情，查看单独授予的 catalog 读写角色和从图书编目组继承的 library 只读角色](assets/readme/permissions.webp)
 
 
 
@@ -52,7 +52,7 @@
 
 通过 MongoDB 官方工具执行备份、恢复、导入和导出。拥有两端连接管理员权限的成员还可以跨连接复制备份，在恢复前核对来源和目标库。
 
-![三个同名备份分别来自图书、借阅和作者集合，文件详情显示 library.books 的备份范围及关联任务](assets/readme/backup.png)
+![三个同名备份分别来自图书、借阅和作者集合，文件详情显示 library.books 的备份范围及关联任务](assets/readme/backup.webp)
 
 
 
@@ -62,7 +62,7 @@
 
 下图中，更新 12 条图书记录和插入 2 条借阅记录的命令都已完成。由于事务最终回滚，两处改动都没有提交。
 
-![事务详情显示更新和插入命令均已完成，事务最终状态为已回滚](assets/readme/audit.png)
+![事务详情显示更新和插入命令均已完成，事务最终状态为已回滚](assets/readme/audit.webp)
 
 
 
