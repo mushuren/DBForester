@@ -4,6 +4,7 @@ import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { archive, draftContent, tagMessage, uploadDraft } from "./assets.js";
 import { context, type GitHub } from "./github.js";
+import { releaseLinks } from "./links.js";
 import { checkPreparation } from "./prepare.js";
 import type { Repository } from "./repository.js";
 import { checkNotes, checkOrder, releaseVersion, type Release } from "./version.js";
@@ -84,7 +85,9 @@ export async function createDraft(repo: Repository, api: GitHub, release: Releas
   try {
     const run = { sha, id, version: release.version, url: `https://github.com/${api.repository}/actions/runs/${id}` };
     const { files, checksum } = await archive(api, run, directory);
-    const notes = checkNotes(repo.file(sha, release.notes), release);
+    const source = checkNotes(repo.file(sha, release.notes), release);
+    const directories = new Set(repo.git("ls-tree", "-rdz", "--name-only", sha).split("\0").map(encodeURI));
+    const notes = releaseLinks(source, { repository: api.repository, sha, notesPath: release.notes, directories });
     if (!await ciRun(api, release, sha)) throw new Error("提交的 CI 已重新运行，请等待完成");
     checkTip(repo, release, sha);
     annotate(repo, release, sha, checksum);

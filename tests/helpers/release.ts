@@ -55,7 +55,7 @@ export function fixture(t: TestContext) {
   function mergePreparation(version: string) {
     const release = releaseVersion(version);
     repo.git("switch", "--detach", "refs/remotes/origin/" + release.prepare);
-    write(release.notes, `# DBForester ${release.tag}\n\n\n\n## 新增功能\n\n- 支持批量管理。\n`);
+    write(release.notes, `# DBForester ${release.tag}\n\n\n\n## 新增功能\n\n- 支持批量管理。参阅[发布流程](../RELEASE.md)和[文档](..)。\n`);
     const source = commit("notes");
     repo.git("push", "origin", "HEAD:refs/heads/" + release.prepare);
     repo.git("switch", "--detach", "refs/remotes/origin/" + release.branch);

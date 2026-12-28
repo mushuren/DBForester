@@ -1,7 +1,7 @@
 {
   "name": "dbforester",
   "version": "0.1.0-rc.1",
-  "description": "面向 MongoDB 的数据库管理工具",
+  "description": "面向 MongoDB 的数据库运维工具",
   "author": "DBForester contributors",
   "license": "Apache-2.0",
   "main": "dist/desktop/desktop/main.js",
@@ -61,6 +61,7 @@
     "smol-toml": "^1.3.4"
   },
   "devDependencies": {
+    "@lezer/markdown": "1.8.3",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
     "@types/react": "^18.3.18",

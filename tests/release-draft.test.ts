@@ -62,7 +62,11 @@ test("real archives yield seven versioned installers and an annotated tag bound 
   assert.equal(mock.records[0].prerelease, true);
   assert.equal(mock.records[0].draft, true);
   assert.equal(mock.records[0].name, "DBForester v0.1.0-rc.1");
+  assert.equal(mock.records[0].tag_name, release.tag);
   assert.match(mock.records[0].body, /支持批量管理/);
+  assert.ok(mock.records[0].body.includes(`[发布流程](https://github.com/owner/repo/blob/${sha}/docs/RELEASE.md)`));
+  assert.ok(mock.records[0].body.includes(`[文档](https://github.com/owner/repo/tree/${sha}/docs)`));
+  assert.ok(repo.file(sha, release.notes).includes("[发布流程](../RELEASE.md)和[文档](..)"));
   assert.ok(mock.records[0].body.includes(sha));
   assert.ok(!mock.records[0].body.startsWith("# DBForester"));
   const prefix = "DBForester-0.1.0-rc.1-";

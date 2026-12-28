@@ -37,7 +37,7 @@ export function createStartupPage(icon: Buffer, titlebarIcon?: Buffer): string {
     <div class="startup-brand">
       <img class="startup-icon" src="${svgUrl(icon)}" alt="" width="72" height="72">
       <h1>${productName}</h1>
-      <p class="startup-description">数据库管理工作台</p>
+      <p class="startup-description">数据库运维工作台</p>
       <div class="startup-status" role="status" aria-live="polite"><span class="startup-spinner" aria-hidden="true"></span><span>正在启动…</span></div>
     </div>
   </main>

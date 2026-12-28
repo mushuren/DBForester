@@ -34,7 +34,7 @@ test("app info requires login, works without connections and never mixes source 
     assert.equal(res.statusCode, 200);
     assert.equal(res.headers["cache-control"], "no-store");
     assert.deepEqual(res.json(), {
-      name: "DBForester", description: "面向 MongoDB 的数据库管理工具", version: "1.2.3-rc.1",
+      name: "DBForester", description: "面向 MongoDB 的数据库运维工具", version: "1.2.3-rc.1",
       platform: process.platform, arch: process.arch, build: { builtAt: null, commit: null },
     });
   }
