@@ -108,6 +108,8 @@ npm start
 
 首次启动时，打开终端输出的设置链接创建管理员。之后默认访问 `http://127.0.0.1:9100`。更新源码后，请重新构建。
 
+在使用 systemd 的 Linux 系统上，可将 DBForester 注册为系统服务，详见[配置与启动](docs/CONFIGURATION.md)。
+
 
 
 ### 桌面应用
